@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Finder</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            color: #243040;
+            background: linear-gradient(135deg, #f7efe5, #dceaff);
+        }
+
+        .movie-card {
+            width: min(920px, 100%);
+            padding: 28px;
+            border-radius: 26px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 24px 60px rgba(42, 63, 102, 0.18);
+        }
+
+        .search-area {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        h1 {
+            margin: 0 0 16px;
+            font-size: clamp(28px, 5vw, 44px);
+            color: #172033;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        input {
+            flex: 1;
+            padding: 14px 16px;
+            border: 1px solid #d6deea;
+            border-radius: 14px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #5178ff;
+            box-shadow: 0 0 0 4px rgba(81, 120, 255, 0.14);
+        }
+
+        button {
+            border: 0;
+            border-radius: 14px;
+            padding: 14px 22px;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            background: #172033;
+        }
+
+        .result-card {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 24px;
+            align-items: stretch;
+            padding: 20px;
+            border-radius: 22px;
+            background: #f8faff;
+            border: 1px solid #e8eef8;
+        }
+
+        .poster-wrap {
+            min-height: 340px;
+            overflow: hidden;
+            border-radius: 18px;
+            background: #e8eef8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+            font-weight: 700;
+        }
+
+        .poster-wrap::before {
+            content: "Poster will appear here";
+        }
+
+        #poster {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        #poster[src=""] {
+            display: none;
+        }
+
+        .poster-wrap:has(#poster:not([src=""]))::before {
+            display: none;
+        }
+
+        .movie-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .movie-info p {
+            margin: 7px 0;
+            line-height: 1.5;
+            font-size: 17px;
+        }
+
+        .movie-info strong {
+            color: #172033;
+        }
+
+        @media (max-width: 700px) {
+            .result-card {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .poster-wrap {
+                min-height: 420px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="movie-card">
+        <div class="search-area">
+            <h1>Movie Finder</h1>
+            <div class="search-box">
+                <input type="text" id="title" placeholder="Enter movie name">
+                <button type="button" onclick="getapi();">Search</button>
+            </div>
+        </div>
+
+        <section class="result-card">
+            <div class="poster-wrap">
+                <img src="" id="poster" alt="Movie poster">
+            </div>
+            <div class="movie-info">
+                <p id="Title"><strong>Title:</strong> Search a movie to see details</p>
+                <p id="Writer"><strong>Writer:</strong></p>
+                <p id="Year"><strong>Year:</strong></p>
+                <p id="Released"><strong>Released:</strong></p>
+                <p id="cast"><strong>Cast:</strong></p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+    async function getapi(){
+        var movie = document.getElementById("title").value;
+        var api_url = "https://www.omdbapi.com/?t=" + movie + "&apikey=ec03d09";
+
+        var response = await fetch(api_url);
+        var data = await response.json();
+
+        document.getElementById("Writer").innerHTML = "<strong>Writer:</strong> " + data.Writer;
+        document.getElementById("Title").innerHTML = "<strong>Title:</strong> " + data.Title;
+        document.getElementById("Year").innerHTML = "<strong>Year:</strong> " + data.Year;
+        document.getElementById("Released").innerHTML = "<strong>Released:</strong> " + data.Released;
+        document.getElementById("cast").innerHTML = "<strong>Cast:</strong> " + data.Actors;
+        document.getElementById("poster").src = data.Poster;
+    }
+    </script>
+</body>
+</html>
